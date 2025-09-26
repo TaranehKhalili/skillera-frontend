@@ -5,7 +5,6 @@ import { Badge } from '../ui/badge';
 import { Avatar, AvatarFallback } from '../ui/avatar';
 import { Input } from '../ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { Checkbox } from '../ui/checkbox';
 import { 
   Search, 
   Filter, 
@@ -13,11 +12,12 @@ import {
   Clock, 
   Users, 
   BookOpen,
-  SlidersHorizontal,
   Grid,
   List
 } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
+import { useCourses } from '../../hooks/useCourses';
+import type { Course } from '../../lib/api';
 
 interface CourseCatalogProps {
   onNavigate: (page: string, courseId?: string) => void;
@@ -42,125 +42,23 @@ export function CourseCatalog({ onNavigate }: CourseCatalogProps) {
 
   const levels = ['Beginner', 'Intermediate', 'Advanced'];
 
-  const courses = [
-    {
-      id: '1',
-      title: 'Introduction to Python Programming',
-      instructor: 'Dr. Sarah Chen',
-      instructorAvatar: 'SC',
-      category: 'Programming & Tech',
-      level: 'Beginner',
-      rating: 4.8,
-      students: 12500,
-      duration: '8 weeks',
-      price: 49,
-      originalPrice: 99,
-      image: 'https://images.unsplash.com/photo-1584949091598-c31daaaa4aa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9ncmFtbWluZyUyMGNvbXB1dGVyJTIwc2NpZW5jZXxlbnwxfHx8fDE3NTczOTg3ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-      description: 'Learn Python from scratch with hands-on projects and real-world applications.',
-      tags: ['Python', 'Programming', 'Beginner-Friendly'],
-      bestseller: true
-    },
-    {
-      id: '2',
-      title: 'Advanced Calculus for High School',
-      instructor: 'Prof. Michael Johnson',
-      instructorAvatar: 'MJ',
-      category: 'Mathematics & Science',
-      level: 'Advanced',
-      rating: 4.9,
-      students: 8750,
-      duration: '12 weeks',
-      price: 79,
-      originalPrice: 129,
-      image: 'https://images.unsplash.com/photo-1750776418412-1548a2b3f4b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYXRoZW1hdGljcyUyMHNjaWVuY2UlMjBlZHVjYXRpb258ZW58MXx8fHwxNzU3NDA4NjgwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-      description: 'Master advanced calculus concepts with step-by-step explanations and practice.',
-      tags: ['Calculus', 'Mathematics', 'AP Prep'],
-      bestseller: false
-    },
-    {
-      id: '3',
-      title: 'Digital Art and Design Fundamentals',
-      instructor: 'Emma Rodriguez',
-      instructorAvatar: 'ER',
-      category: 'Arts & Design',
-      level: 'Beginner',
-      rating: 4.7,
-      students: 15200,
-      duration: '10 weeks',
-      price: 59,
-      originalPrice: 119,
-      image: 'https://images.unsplash.com/photo-1611086615542-635f48ae4656?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnQlMjBkZXNpZ24lMjBjcmVhdGl2ZXxlbnwxfHx8fDE3NTczOTE0NTR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-      description: 'Create stunning digital artwork using industry-standard tools and techniques.',
-      tags: ['Digital Art', 'Design', 'Creative'],
-      bestseller: true
-    },
-    {
-      id: '4',
-      title: 'Business Communication Skills',
-      instructor: 'David Wilson',
-      instructorAvatar: 'DW',
-      category: 'Business & Professional',
-      level: 'Intermediate',
-      rating: 4.6,
-      students: 9800,
-      duration: '6 weeks',
-      price: 39,
-      originalPrice: 89,
-      image: 'https://images.unsplash.com/photo-1574966390692-5140d4310743?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGVkdWNhdGlvbiUyMHByb2Zlc3Npb25hbHxlbnwxfHx8fDE3NTc0MDg2ODF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-      description: 'Develop essential communication skills for academic and professional success.',
-      tags: ['Communication', 'Business', 'Professional Skills'],
-      bestseller: false
-    },
-    {
-      id: '5',
-      title: 'Web Development Bootcamp',
-      instructor: 'Alex Kim',
-      instructorAvatar: 'AK',
-      category: 'Programming & Tech',
-      level: 'Intermediate',
-      rating: 4.9,
-      students: 22000,
-      duration: '16 weeks',
-      price: 149,
-      originalPrice: 299,
-      image: 'https://images.unsplash.com/photo-1584949091598-c31daaaa4aa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9ncmFtbWluZyUyMGNvbXB1dGVyJTIwc2NpZW5jZXxlbnwxfHx8fDE3NTczOTg3ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-      description: 'Become a full-stack web developer with hands-on projects and portfolio building.',
-      tags: ['Web Development', 'HTML', 'CSS', 'JavaScript'],
-      bestseller: true
-    },
-    {
-      id: '6',
-      title: 'Introduction to Chemistry',
-      instructor: 'Dr. Lisa Park',
-      instructorAvatar: 'LP',
-      category: 'Mathematics & Science',
-      level: 'Beginner',
-      rating: 4.8,
-      students: 11200,
-      duration: '14 weeks',
-      price: 69,
-      originalPrice: 139,
-      image: 'https://images.unsplash.com/photo-1750776418412-1548a2b3f4b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYXRoZW1hdGljcyUyMHNjaWVuY2UlMjBlZHVjYXRpb258ZW58MXx8fHwxNzU3NDA4NjgwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-      description: 'Explore the fascinating world of chemistry with interactive experiments.',
-      tags: ['Chemistry', 'Science', 'Laboratory'],
-      bestseller: false
-    }
-  ];
+  // Fetch courses from API
+  const { data: courses, isLoading, error } = useCourses();
 
-  const filteredCourses = courses.filter(course => {
+  const filteredCourses = courses?.filter(course => {
     const matchesSearch = course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         course.instructor.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         course.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
-    const matchesCategory = selectedCategory === 'all' || course.category === selectedCategory;
+                         course.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         course.instructor.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = selectedCategory === 'all'; // API doesn't have category field
     const matchesLevel = selectedLevel === 'all' || course.level === selectedLevel;
     
     return matchesSearch && matchesCategory && matchesLevel;
-  });
+  }) || [];
 
   const sortedCourses = [...filteredCourses].sort((a, b) => {
     switch (sortBy) {
       case 'popular':
-        return b.students - a.students;
+        return b.studentsCount - a.studentsCount;
       case 'rating':
         return b.rating - a.rating;
       case 'price-low':
@@ -168,36 +66,31 @@ export function CourseCatalog({ onNavigate }: CourseCatalogProps) {
       case 'price-high':
         return b.price - a.price;
       case 'newest':
-        return 0; // Would sort by date in real app
+        return b.duration - a.duration; // Using duration as a proxy for newest
       default:
         return 0;
     }
   });
 
-  const CourseCard = ({ course }: { course: typeof courses[0] }) => (
+  const CourseCard = ({ course }: { course: Course }) => (
     <Card 
       className="group cursor-pointer hover:shadow-lg transition-all hover:-translate-y-1"
       onClick={() => onNavigate('course-detail', course.id)}
     >
       <div className="relative">
         <ImageWithFallback
-          src={course.image}
+          src={`https://images.unsplash.com/photo-1584949091598-c31daaaa4aa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9ncmFtbWluZyUyMGNvbXB1dGVyJTIwc2NpZW5jZXxlbnwxfHx8fDE3NTczOTg3ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral`}
           alt={course.title}
           className="w-full h-48 object-cover rounded-t-lg"
         />
-        {course.bestseller && (
-          <Badge className="absolute top-2 left-2 bg-orange-500">
-            Bestseller
-          </Badge>
-        )}
         <div className="absolute top-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm">
-          {course.duration}
+          {Math.floor(course.duration / 60)}h {course.duration % 60}m
         </div>
       </div>
       <CardContent className="p-4 space-y-3">
         <div className="flex items-start justify-between">
           <Badge variant="secondary" className="text-xs">
-            {course.category}
+            Programming & Tech
           </Badge>
           <Badge variant="outline" className="text-xs">
             {course.level}
@@ -208,7 +101,7 @@ export function CourseCatalog({ onNavigate }: CourseCatalogProps) {
         </h3>
         <div className="flex items-center space-x-2">
           <Avatar className="h-6 w-6">
-            <AvatarFallback className="text-xs">{course.instructorAvatar}</AvatarFallback>
+            <AvatarFallback className="text-xs">{course.instructor.split(' ').map((n: string) => n[0]).join('')}</AvatarFallback>
           </Avatar>
           <span className="text-sm text-muted-foreground">{course.instructor}</span>
         </div>
@@ -219,28 +112,42 @@ export function CourseCatalog({ onNavigate }: CourseCatalogProps) {
           </div>
           <div className="flex items-center space-x-1">
             <Users className="h-4 w-4" />
-            <span>{course.students.toLocaleString()}</span>
+            <span>{course.studentsCount.toLocaleString()}</span>
           </div>
-        </div>
-        <div className="flex items-center space-x-2">
-          {course.tags.map((tag, index) => (
-            <Badge key={index} variant="outline" className="text-xs">
-              {tag}
-            </Badge>
-          ))}
         </div>
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <span className="text-lg">${course.price}</span>
-            <span className="text-sm text-muted-foreground line-through">
-              ${course.originalPrice}
-            </span>
           </div>
           <Button size="sm">Enroll Now</Button>
         </div>
       </CardContent>
     </Card>
   );
+
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+          <p>Loading courses...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-destructive mb-4">Error loading courses: {error.message}</p>
+          <Button onClick={() => window.location.reload()}>Retry</Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -383,7 +290,7 @@ export function CourseCatalog({ onNavigate }: CourseCatalogProps) {
         {/* Results Count */}
         <div className="flex items-center justify-between mb-6">
           <p className="text-muted-foreground">
-            Showing {sortedCourses.length} of {courses.length} courses
+            Showing {sortedCourses.length} of {courses?.length || 0} courses
           </p>
         </div>
 
@@ -405,7 +312,7 @@ export function CourseCatalog({ onNavigate }: CourseCatalogProps) {
                 <CardContent className="p-6">
                   <div className="flex flex-col md:flex-row gap-6">
                     <ImageWithFallback
-                      src={course.image}
+                      src={`https://images.unsplash.com/photo-1584949091598-c31daaaa4aa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9ncmFtbWluZyUyMGNvbXB1dGVyJTIwc2NpZW5jZXxlbnwxfHx8fDE3NTczOTg3ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral`}
                       alt={course.title}
                       className="w-full md:w-48 h-32 object-cover rounded-lg"
                     />
@@ -416,16 +323,13 @@ export function CourseCatalog({ onNavigate }: CourseCatalogProps) {
                           <p className="text-muted-foreground mb-2">{course.description}</p>
                           <div className="flex items-center space-x-2 mb-2">
                             <Avatar className="h-6 w-6">
-                              <AvatarFallback className="text-xs">{course.instructorAvatar}</AvatarFallback>
+                              <AvatarFallback className="text-xs">{course.instructor.split(' ').map((n: string) => n[0]).join('')}</AvatarFallback>
                             </Avatar>
                             <span className="text-sm text-muted-foreground">{course.instructor}</span>
                           </div>
                         </div>
                         <div className="text-right">
                           <div className="text-2xl mb-1">${course.price}</div>
-                          <div className="text-sm text-muted-foreground line-through">
-                            ${course.originalPrice}
-                          </div>
                         </div>
                       </div>
                       <div className="flex items-center justify-between">
@@ -436,7 +340,7 @@ export function CourseCatalog({ onNavigate }: CourseCatalogProps) {
                           </div>
                           <div className="flex items-center space-x-1">
                             <Users className="h-4 w-4" />
-                            <span>{course.students.toLocaleString()}</span>
+                            <span>{course.studentsCount.toLocaleString()}</span>
                           </div>
                           <div className="flex items-center space-x-1">
                             <Clock className="h-4 w-4" />

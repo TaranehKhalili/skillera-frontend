@@ -72,7 +72,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
           </Button>
           <div className="flex items-center space-x-2">
             <BookOpen className="h-6 w-6 text-primary" />
-            <span className="text-lg font-semibold">EduLearn</span>
+            <span className="text-lg font-semibold">Skillera</span>
           </div>
         </div>
       </div>
@@ -82,7 +82,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
         <div className="max-w-md mx-auto">
           <Card>
             <CardHeader className="text-center space-y-2">
-              <CardTitle className="text-2xl">Welcome to EduLearn</CardTitle>
+              <CardTitle className="text-2xl">Welcome to Skillera</CardTitle>
               <p className="text-muted-foreground">
                 Join thousands of students learning online
               </p>
@@ -356,7 +356,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
               </Tabs>
 
               <div className="text-center text-sm text-muted-foreground mt-6">
-                By signing up, you agree to receive educational content and updates from EduLearn.
+                By signing up, you agree to receive educational content and updates from Skillera.
                 You can unsubscribe at any time.
               </div>
             </CardContent>

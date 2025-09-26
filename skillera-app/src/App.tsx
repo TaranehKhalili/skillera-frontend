@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { queryClient } from './lib/query-client';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { LandingPage } from './components/pages/LandingPage';
@@ -11,7 +14,7 @@ import { PricingPage } from './components/pages/PricingPage';
 const AboutPage = ({ onNavigate }: { onNavigate: (page: string) => void }) => (
   <div className="min-h-screen flex items-center justify-center">
     <div className="text-center space-y-4">
-      <h1 className="text-4xl">About EduLearn</h1>
+      <h1 className="text-4xl">About Skillera</h1>
       <p className="text-xl text-muted-foreground max-w-2xl">
         We're on a mission to make quality education accessible to everyone, everywhere.
         Our platform connects learners with expert instructors through engaging, interactive courses.
@@ -184,18 +187,23 @@ export default function App() {
   const showHeaderFooter = currentPage !== 'auth' && currentPage !== 'lesson-player';
 
   return (
-    <div className="min-h-screen bg-background">
-      {showHeaderFooter && (
-        <Header currentPage={currentPage} onNavigate={handleNavigation} />
-      )}
+    <QueryClientProvider client={queryClient}>
+      <div className="min-h-screen bg-background">
+        {showHeaderFooter && (
+          <Header currentPage={currentPage} onNavigate={handleNavigation} />
+        )}
+        
+        <main className={showHeaderFooter ? '' : 'min-h-screen'}>
+          {renderCurrentPage()}
+        </main>
+        
+        {showHeaderFooter && (
+          <Footer onNavigate={handleNavigation} />
+        )}
+      </div>
       
-      <main className={showHeaderFooter ? '' : 'min-h-screen'}>
-        {renderCurrentPage()}
-      </main>
-      
-      {showHeaderFooter && (
-        <Footer onNavigate={handleNavigation} />
-      )}
-    </div>
+      {/* React Query DevTools - only shows in development */}
+      <ReactQueryDevtools initialIsOpen={false} />
+    </QueryClientProvider>
   );
 }

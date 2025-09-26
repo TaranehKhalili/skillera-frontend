@@ -30,7 +30,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
             onClick={() => onNavigate('home')}
           >
             <BookOpen className="h-8 w-8 text-primary" />
-            <span className="text-xl font-semibold">EduLearn</span>
+            <span className="text-xl font-semibold">Skillera</span>
           </div>
 
           {/* Desktop Navigation */}

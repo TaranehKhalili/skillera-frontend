@@ -4,7 +4,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Avatar, AvatarFallback } from '../ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
-import { Progress } from '../ui/progress';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 import { 
   Star, 
@@ -20,7 +19,6 @@ import {
   Monitor,
   CheckCircle,
   Calendar,
-  BarChart
 } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 
@@ -312,8 +310,8 @@ By the end of this course, you'll have the confidence to tackle your own Python 
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {course.features.map((feature, index) => (
-                        <div key={index} className="flex items-center space-x-2">
+                      {course.features.map((feature) => (
+                        <div key={feature} className="flex items-center space-x-2">   
                           <CheckCircle className="h-4 w-4 text-green-600" />
                           <span>{feature}</span>
                         </div>
@@ -328,8 +326,8 @@ By the end of this course, you'll have the confidence to tackle your own Python 
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2">
-                      {course.requirements.map((requirement, index) => (
-                        <li key={index} className="flex items-center space-x-2">
+                      {course.requirements.map((requirement) => (
+                        <li key={requirement} className="flex items-center space-x-2">
                           <div className="w-2 h-2 bg-muted-foreground rounded-full" />
                           <span>{requirement}</span>
                         </li>
@@ -345,7 +343,7 @@ By the end of this course, you'll have the confidence to tackle your own Python 
                   <CardContent>
                     <div className="flex flex-wrap gap-2">
                       {course.tags.map((tag, index) => (
-                        <Badge key={index} variant="outline">
+                        <Badge key={`tag-${index}-${tag}`} variant="outline">
                           {tag}
                         </Badge>
                       ))}
@@ -364,8 +362,8 @@ By the end of this course, you'll have the confidence to tackle your own Python 
                   </CardHeader>
                   <CardContent>
                     <Accordion type="multiple" className="w-full">
-                      {syllabus.map((section, index) => (
-                        <AccordionItem key={index} value={`section-${index}`}>
+                      {syllabus.map((section) => (
+                        <AccordionItem key={section.title} value={`section-${section.title}`}>
                           <AccordionTrigger>
                             <div className="flex items-center justify-between w-full mr-4">
                               <span>{section.title}</span>
@@ -376,8 +374,8 @@ By the end of this course, you'll have the confidence to tackle your own Python 
                           </AccordionTrigger>
                           <AccordionContent>
                             <div className="space-y-2 pl-4">
-                              {section.lessons.map((lesson, lessonIndex) => (
-                                <div key={lessonIndex} className="flex items-center justify-between py-2 border-b last:border-b-0">
+                              {section.lessons.map((lesson) => (
+                                <div key={lesson.title} className="flex items-center justify-between py-2 border-b last:border-b-0">
                                   <div className="flex items-center space-x-3">
                                     {lesson.type === 'video' && <Play className="h-4 w-4 text-muted-foreground" />}
                                     {lesson.type === 'exercise' && <BookOpen className="h-4 w-4 text-muted-foreground" />}
@@ -448,7 +446,7 @@ By the end of this course, you'll have the confidence to tackle your own Python 
                       <div>
                         <div className="flex items-center space-x-1">
                           {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                            <Star key={`star-${i}-${course.rating}`} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                           ))}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -472,7 +470,7 @@ By the end of this course, you'll have the confidence to tackle your own Python 
                               </div>
                               <div className="flex items-center space-x-1">
                                 {[...Array(review.rating)].map((_, i) => (
-                                  <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                                  <Star key={`star-${i}-${review.rating}`} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                                 ))}
                               </div>
                             </div>
@@ -498,7 +496,7 @@ By the end of this course, you'll have the confidence to tackle your own Python 
                   <CardContent>
                     <Accordion type="single" collapsible className="w-full">
                       {faq.map((item, index) => (
-                        <AccordionItem key={index} value={`faq-${index}`}>
+                        <AccordionItem key={item.question} value={`faq-${index}`}>
                           <AccordionTrigger>{item.question}</AccordionTrigger>
                           <AccordionContent>
                             {item.answer}

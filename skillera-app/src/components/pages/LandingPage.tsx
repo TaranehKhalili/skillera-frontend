@@ -1,7 +1,7 @@
 import { Button } from '../ui/button';
 import { Card, CardContent } from '../ui/card';
 import { Badge } from '../ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Avatar, AvatarFallback } from '../ui/avatar';
 import { 
   BookOpen, 
   Users, 
@@ -82,7 +82,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       name: "Sarah Johnson",
       role: "High School Student",
       avatar: "SJ",
-      content: "EduLearn helped me excel in my AP Computer Science class. The interactive coding exercises made programming concepts so much clearer!",
+      content: "Skillera helped me excel in my AP Computer Science class. The interactive coding exercises made programming concepts so much clearer!",
       rating: 5
     },
     {
@@ -160,14 +160,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       <section className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-4 mb-16">
-            <h2 className="text-3xl md:text-4xl">Why Choose EduLearn?</h2>
+            <h2 className="text-3xl md:text-4xl">Why Choose Skillera?</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               We provide the tools, resources, and community you need to succeed in your learning journey.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <Card key={index} className="text-center hover:shadow-lg transition-shadow">
+            {features.map((feature) => (
+              <Card key={feature.title} className="text-center hover:shadow-lg transition-shadow">
                 <CardContent className="p-6 space-y-4">
                   <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
                     <feature.icon className="h-6 w-6 text-primary" />
@@ -191,9 +191,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {categories.map((category, index) => (
+            {categories.map((category) => (
               <Card 
-                key={index} 
+                key={category.title} 
                 className="group cursor-pointer hover:shadow-lg transition-all hover:-translate-y-1"
                 onClick={() => onNavigate('courses')}
               >
@@ -229,12 +229,12 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
+            {testimonials.map((testimonial) => (
+              <Card key={testimonial.name} className="hover:shadow-lg transition-shadow">
                 <CardContent className="p-6 space-y-4">
                   <div className="flex items-center space-x-1">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                      <Star key={`star-${i}-${testimonial.rating}`} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                     ))}
                   </div>
                   <p className="text-muted-foreground italic">"{testimonial.content}"</p>
@@ -260,7 +260,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
           <div className="max-w-3xl mx-auto space-y-8">
             <h2 className="text-3xl md:text-4xl">Ready to Start Learning?</h2>
             <p className="text-xl opacity-90">
-              Join thousands of students who are already building their future with EduLearn. 
+              Join thousands of students who are already building their future with Skillera. 
               Start your learning journey today with our free trial.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

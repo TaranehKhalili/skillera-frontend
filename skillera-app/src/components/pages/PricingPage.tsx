@@ -9,11 +9,9 @@ import {
   X, 
   Star, 
   Users, 
-  Clock, 
   Award, 
   BookOpen,
   Headphones,
-  Download,
   Shield,
   Zap
 } from 'lucide-react';
@@ -294,8 +292,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                 <div className="space-y-3">
                   <h4 className="font-medium">What's included:</h4>
                   <ul className="space-y-2">
-                    {plan.features.map((feature, index) => (
-                      <li key={index} className="flex items-start space-x-2 text-sm">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start space-x-2 text-sm">
                         <Check className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
                         <span>{feature}</span>
                       </li>
@@ -305,8 +303,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                   {plan.limitations.length > 0 && (
                     <div className="pt-3 border-t">
                       <ul className="space-y-2">
-                        {plan.limitations.map((limitation, index) => (
-                          <li key={index} className="flex items-start space-x-2 text-sm text-muted-foreground">
+                        {plan.limitations.map((limitation) => (
+                          <li key={limitation} className="flex items-start space-x-2 text-sm text-muted-foreground">
                             <X className="h-4 w-4 text-muted-foreground mt-0.5 flex-shrink-0" />
                             <span>{limitation}</span>
                           </li>
@@ -343,8 +341,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                 </tr>
               </thead>
               <tbody>
-                {comparison.map((row, index) => (
-                  <tr key={index} className="border-b last:border-b-0">
+                {comparison.map((row) => (
+                  <tr key={row.feature} className="border-b last:border-b-0">
                     <td className="p-6 font-medium">{row.feature}</td>
                     <td className="text-center p-6">
                       {typeof row.free === 'boolean' ? (
@@ -404,7 +402,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           <div className="text-center space-y-4 mb-12">
             <h2 className="text-3xl">Trusted by Students Worldwide</h2>
             <p className="text-xl text-muted-foreground">
-              Join thousands of learners who have chosen EduLearn for their education
+              Join thousands of learners who have chosen Skillera for their education
             </p>
           </div>
 
@@ -454,7 +452,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           <div className="max-w-3xl mx-auto">
             <Accordion type="single" collapsible className="w-full space-y-4">
               {faq.map((item, index) => (
-                <Card key={index}>
+                <Card key={item.question}>
                   <AccordionItem value={`faq-${index}`} className="border-none">
                     <AccordionTrigger className="px-6 py-4 hover:no-underline">
                       <span className="text-left">{item.question}</span>
@@ -476,7 +474,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           <div className="max-w-2xl mx-auto space-y-6">
             <h2 className="text-3xl">Ready to Start Learning?</h2>
             <p className="text-xl text-muted-foreground">
-              Join thousands of students who are already building their future with EduLearn. 
+              Join thousands of students who are already building their future with Skillera. 
               Start your free trial today.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

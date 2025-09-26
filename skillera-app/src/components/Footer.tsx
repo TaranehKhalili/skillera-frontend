@@ -16,7 +16,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <BookOpen className="h-8 w-8 text-primary" />
-              <span className="text-xl font-semibold">EduLearn</span>
+              <span className="text-xl font-semibold">Skillera</span>
             </div>
             <p className="text-muted-foreground">
               Empowering learners of all ages with high-quality online education. 
@@ -184,7 +184,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="border-t mt-8 pt-8 text-center text-muted-foreground">
-          <p>&copy; {currentYear} EduLearn. All rights reserved.</p>
+          <p>&copy; {currentYear} Skillera. All rights reserved.</p>
         </div>
       </div>
     </footer>
